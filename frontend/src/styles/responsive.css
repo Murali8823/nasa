@@ -1,0 +1,148 @@
+/* Desktop Application Responsive Utilities */
+
+/* Desktop-only responsive breakpoints */
+@media (min-width: 1024px) {
+  /* Large desktop styles */
+  .desktop-lg-sidebar {
+    width: 320px;
+  }
+  
+  .desktop-lg-grid-4col {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  /* Extra large desktop styles */
+  .desktop-xl-sidebar {
+    width: 360px;
+  }
+  
+  .desktop-xl-grid-5col {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+/* Desktop utility classes */
+.desktop-sm-sidebar {
+  width: 280px;
+}
+
+.desktop-lg-sidebar {
+  width: 320px;
+}
+
+.desktop-sm-grid-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* High DPI display optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .high-dpi-text {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  .high-dpi-border {
+    border-width: 0.5px;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .respect-motion-preference {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .respect-motion-preference * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Desktop utility classes */
+.responsive-text {
+  font-size: 1rem;
+}
+
+.responsive-spacing {
+  padding: 1.5rem;
+}
+
+.responsive-gap {
+  gap: 1rem;
+}
+
+.responsive-border-radius {
+  border-radius: 8px;
+}
+
+/* Flexible grid system for desktop */
+.flex-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.flex-grid > * {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.flex-grid-2 > * {
+  flex: 1 1 calc(50% - 0.5rem);
+}
+
+.flex-grid-3 > * {
+  flex: 1 1 calc(33.333% - 0.667rem);
+}
+
+.flex-grid-4 > * {
+  flex: 1 1 calc(25% - 0.75rem);
+}
+
+/* Aspect ratio utilities */
+.aspect-square {
+  aspect-ratio: 1 / 1;
+}
+
+.aspect-video {
+  aspect-ratio: 16 / 9;
+}
+
+.aspect-map {
+  aspect-ratio: 4 / 3;
+}
+
+/* Desktop scrollable containers */
+.scroll-container {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(59, 130, 246, 0.3) rgba(30, 41, 59, 0.3);
+}
+
+.scroll-container::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scroll-container::-webkit-scrollbar-track {
+  background: rgba(30, 41, 59, 0.3);
+  border-radius: 4px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-radius: 4px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+}

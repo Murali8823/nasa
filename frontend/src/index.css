@@ -1,0 +1,333 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===============================
+   Desktop Application Styles
+   =============================== */
+
+/* Desktop App Container - 9:11 Aspect Ratio */
+.desktop-app-container {
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* Desktop Window Frame */
+.desktop-window {
+  width: 90vw;
+  height: 90vh;
+  max-width: 1200px;
+  max-height: 1467px; /* Maintains 9:11 aspect ratio (1200 * 11/9 = 1467) */
+  background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+  border-radius: 12px;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(59, 130, 246, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+/* Title Bar */
+.desktop-title-bar {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(10px);
+  border-radius: 12px 12px 0 0;
+}
+
+.desktop-title-text {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+  text-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+/* Navigation Buttons */
+.desktop-nav-button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.desktop-nav-button-active {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.desktop-nav-button-inactive {
+  color: #94a3b8;
+  background: transparent;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+.desktop-nav-button-inactive:hover {
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.desktop-nav-button-disabled {
+  color: #475569;
+  background: transparent;
+  border-color: rgba(71, 85, 105, 0.2);
+  cursor: not-allowed;
+}
+
+/* Content Area */
+.desktop-content-area {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.desktop-sidebar {
+  width: 280px;
+  background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+  border-right: 1px solid rgba(59, 130, 246, 0.2);
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(10px);
+}
+
+/* Main Content */
+.desktop-main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.desktop-main-view {
+  flex: 1;
+  padding: 20px;
+  overflow: auto;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+/* Map Container */
+.desktop-map-container {
+  height: 100%;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.desktop-map {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+
+/* Action Button */
+.desktop-action-button {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 10;
+}
+
+.desktop-primary-button {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.desktop-primary-button:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Dashboard Styles */
+.desktop-dashboard-container {
+  height: 100%;
+}
+
+.desktop-dashboard-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.desktop-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.desktop-back-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #475569 0%, #334155 100%);
+  color: #e2e8f0;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.desktop-back-button:hover {
+  background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.desktop-date-range {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.desktop-label {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.desktop-date-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.desktop-date-input {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  color: #e2e8f0;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.desktop-date-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.desktop-dashboard-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  overflow: auto;
+}
+
+/* Scrollbar Styling */
+.desktop-main-view::-webkit-scrollbar {
+  width: 8px;
+}
+
+.desktop-main-view::-webkit-scrollbar-track {
+  background: rgba(30, 41, 59, 0.3);
+  border-radius: 4px;
+}
+
+.desktop-main-view::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-radius: 4px;
+}
+
+.desktop-main-view::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+}
+
+/* ===============================
+   Additional Desktop Enhancements
+   =============================== */
+
+/* Glow effects for neon theme */
+.glow-blue {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+.glow-blue:hover {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+}
+
+/* Rounded edges for all elements */
+* {
+  border-radius: 8px;
+}
+
+/* Enhanced focus states */
+.desktop-nav-button:focus,
+.desktop-primary-button:focus,
+.desktop-back-button:focus,
+.desktop-date-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+}
+
+/* Smooth transitions for all interactive elements */
+.desktop-nav-button,
+.desktop-primary-button,
+.desktop-back-button,
+.desktop-date-input {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Sidebar content styling */
+.desktop-sidebar .p-6 {
+  color: #e2e8f0;
+}
+
+.desktop-sidebar h2 {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.desktop-sidebar p {
+  color: #94a3b8;
+}
+
+/* Enhanced text selection */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: #e2e8f0;
+}
+
+/* Custom scrollbar for sidebar */
+.desktop-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.desktop-sidebar::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+
+.desktop-sidebar::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-radius: 3px;
+}

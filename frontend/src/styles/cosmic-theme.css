@@ -1,0 +1,191 @@
+/* ===============================
+   NASA Earth Dashboard - Cosmic Theme
+   Modern Space-Inspired Color Palette
+   =============================== */
+
+:root {
+  /* Primary Cosmic Colors */
+  --cosmic-primary: #64ffda;      /* Cyan/Teal - Primary accent */
+  --cosmic-secondary: #7c3aed;    /* Purple - Secondary accent */
+  --cosmic-tertiary: #06b6d4;     /* Sky blue - Tertiary accent */
+  --cosmic-quaternary: #10b981;   /* Emerald - Success/positive */
+  
+  /* Background Colors */
+  --cosmic-bg-primary: #0a0e27;   /* Deep space blue */
+  --cosmic-bg-secondary: #1a1f3a; /* Dark space blue */
+  --cosmic-bg-tertiary: #2d1b69;  /* Purple nebula */
+  
+  /* Surface Colors */
+  --cosmic-surface-1: rgba(15, 23, 42, 0.95);   /* Glass surface 1 */
+  --cosmic-surface-2: rgba(30, 41, 59, 0.90);   /* Glass surface 2 */
+  --cosmic-surface-3: rgba(51, 65, 85, 0.85);   /* Glass surface 3 */
+  
+  /* Text Colors */
+  --cosmic-text-primary: #f1f5f9;    /* Primary text - light */
+  --cosmic-text-secondary: #cbd5e1;  /* Secondary text - medium */
+  --cosmic-text-tertiary: #94a3b8;   /* Tertiary text - muted */
+  --cosmic-text-disabled: #64748b;   /* Disabled text */
+  
+  /* Border Colors */
+  --cosmic-border-primary: rgba(100, 255, 218, 0.3);   /* Primary borders */
+  --cosmic-border-secondary: rgba(124, 58, 237, 0.2);  /* Secondary borders */
+  --cosmic-border-muted: rgba(71, 85, 105, 0.2);       /* Muted borders */
+  
+  /* Shadow Colors */
+  --cosmic-shadow-primary: rgba(124, 58, 237, 0.4);
+  --cosmic-shadow-secondary: rgba(6, 182, 212, 0.3);
+  --cosmic-shadow-tertiary: rgba(100, 255, 218, 0.2);
+  
+  /* Status Colors */
+  --cosmic-success: #10b981;    /* Success/positive */
+  --cosmic-warning: #f59e0b;    /* Warning/caution */
+  --cosmic-error: #ef4444;      /* Error/danger */
+  --cosmic-info: #06b6d4;       /* Information */
+  
+  /* Interactive States */
+  --cosmic-hover-overlay: rgba(100, 255, 218, 0.1);
+  --cosmic-active-overlay: rgba(124, 58, 237, 0.2);
+  --cosmic-focus-ring: rgba(100, 255, 218, 0.3);
+}
+
+/* Utility Classes for Cosmic Theme */
+.cosmic-bg-primary { background: var(--cosmic-bg-primary); }
+.cosmic-bg-secondary { background: var(--cosmic-bg-secondary); }
+.cosmic-bg-tertiary { background: var(--cosmic-bg-tertiary); }
+
+.cosmic-text-primary { color: var(--cosmic-text-primary); }
+.cosmic-text-secondary { color: var(--cosmic-text-secondary); }
+.cosmic-text-tertiary { color: var(--cosmic-text-tertiary); }
+
+.cosmic-border-primary { border-color: var(--cosmic-border-primary); }
+.cosmic-border-secondary { border-color: var(--cosmic-border-secondary); }
+
+/* Gradient Utilities */
+.cosmic-gradient-primary {
+  background: linear-gradient(135deg, var(--cosmic-primary) 0%, var(--cosmic-secondary) 100%);
+}
+
+.cosmic-gradient-secondary {
+  background: linear-gradient(135deg, var(--cosmic-tertiary) 0%, var(--cosmic-quaternary) 100%);
+}
+
+.cosmic-gradient-surface {
+  background: linear-gradient(145deg, var(--cosmic-surface-1) 0%, var(--cosmic-surface-2) 100%);
+}
+
+.cosmic-gradient-text {
+  background: linear-gradient(135deg, var(--cosmic-primary) 0%, var(--cosmic-secondary) 50%, var(--cosmic-tertiary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass Morphism Effects */
+.cosmic-glass {
+  backdrop-filter: blur(15px);
+  background: var(--cosmic-surface-1);
+  border: 1px solid var(--cosmic-border-primary);
+}
+
+.cosmic-glass-strong {
+  backdrop-filter: blur(20px);
+  background: var(--cosmic-surface-2);
+  border: 1px solid var(--cosmic-border-primary);
+}
+
+/* Enhanced Shadow Effects */
+.cosmic-shadow-glow {
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 20px var(--cosmic-shadow-tertiary);
+}
+
+.cosmic-shadow-strong {
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.4),
+    0 0 30px var(--cosmic-shadow-primary),
+    0 0 60px var(--cosmic-shadow-secondary);
+}
+
+/* Interactive States */
+.cosmic-interactive {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cosmic-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 12px 35px rgba(0, 0, 0, 0.4),
+    0 0 25px var(--cosmic-shadow-tertiary);
+}
+
+.cosmic-interactive:active {
+  transform: translateY(0);
+  box-shadow: 
+    0 4px 15px rgba(0, 0, 0, 0.3),
+    0 0 15px var(--cosmic-shadow-tertiary);
+}
+
+/* Status Indicators */
+.cosmic-status-success { color: var(--cosmic-success); }
+.cosmic-status-warning { color: var(--cosmic-warning); }
+.cosmic-status-error { color: var(--cosmic-error); }
+.cosmic-status-info { color: var(--cosmic-info); }
+
+/* Animated Elements */
+.cosmic-animate-glow {
+  animation: cosmicGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes cosmicGlow {
+  from {
+    box-shadow: 0 0 20px var(--cosmic-shadow-tertiary);
+  }
+  to {
+    box-shadow: 
+      0 0 30px var(--cosmic-shadow-primary),
+      0 0 40px var(--cosmic-shadow-secondary);
+  }
+}
+
+.cosmic-animate-float {
+  animation: cosmicFloat 6s ease-in-out infinite;
+}
+
+@keyframes cosmicFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Responsive Cosmic Theme */
+@media (max-width: 768px) {
+  :root {
+    --cosmic-shadow-primary: rgba(124, 58, 237, 0.3);
+    --cosmic-shadow-secondary: rgba(6, 182, 212, 0.2);
+  }
+  
+  .cosmic-glass {
+    backdrop-filter: blur(10px);
+  }
+  
+  .cosmic-interactive:hover {
+    transform: none; /* Disable hover transforms on mobile */
+  }
+}
+
+/* Dark mode enhancements */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cosmic-text-primary: #f8fafc;
+    --cosmic-text-secondary: #e2e8f0;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --cosmic-border-primary: rgba(100, 255, 218, 0.6);
+    --cosmic-text-primary: #ffffff;
+    --cosmic-text-secondary: #f1f5f9;
+  }
+}
